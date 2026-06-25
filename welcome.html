@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodFlix - Welcome</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-color: #141414;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo{
+            color: #E50914;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .menu a{
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .menu a:hover{
+            color: #E50914;
+            border-bottom: 2px solid #E50914;
+            padding-bottom: 5px;
+        }
+
+        /* SEARCH BAR */
+        .search-box{
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input{
+            padding: 10px;
+            width: 180px;
+            border: none;
+            outline: none;
+            border-radius: 20px 0 0 20px;
+        }
+
+        .search-box button{
+            padding: 10px 15px;
+            border: none;
+            background-color: #E50914;
+            color: white;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+        }
+
+        .search-box button:hover{
+            background-color: #bb0b0b;
+        }
+
+        /* ORDER BUTTON */
+        .order-btn{
+            background-color: #E50914;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover{
+            background-color: #bb0b0b;
+            transform: scale(1.05);
+        }
+
+        /* HERO SECTION */
+        .hero{
+            height: 100vh;
+            background-image:
+            linear-gradient(rgba(0,0,0,0.7),
+            rgba(0,0,0,0.7)),
+            url("https://images.unsplash.com/photo-1513104890138-7c749659a591");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            padding-left: 80px;
+        }
+
+        .hero h1{
+            font-size: 70px;
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+
+        .hero p{
+            font-size: 24px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .hero-buttons{
+            display: flex;
+            gap: 20px;
+        }
+
+        .start-btn,
+        .explore-btn{
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .start-btn{
+            background-color: #E50914;
+            color: white;
+        }
+
+        .explore-btn{
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .start-btn:hover,
+        .explore-btn:hover{
+            transform: scale(1.05);
+        }
+        /* WHY CHOOSE FOODFLIX */
+
+.why-foodflix{
+    padding: 80px 50px;
+    text-align: center;
+    background-color: #1a1a1a;
+}
+
+.why-foodflix h2{
+    font-size: 45px;
+    color: #E50914;
+    margin-bottom: 50px;
+}
+
+.features{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.feature-card{
+    width: 250px;
+    background-color: #222;
+    padding: 30px 20px;
+    border-radius: 20px;
+    transition: 0.5s;
+}
+
+.feature-card:hover{
+    transform: translateY(-10px);
+}
+
+.icon{
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3{
+    margin-bottom: 15px;
+}
+
+.feature-card p{
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+/* FEATURED SPECIALS */
+
+.specials{
+    padding: 80px 50px;
+    text-align: center;
+}
+
+.specials h2{
+    font-size: 45px;
+    color: #E50914;
+    margin-bottom: 50px;
+}
+
+.special-container{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.special-card{
+    width: 300px;
+    background-color: #222;
+    border-radius: 20px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    transition: 0.5s;
+}
+
+.special-card:hover{
+    transform: scale(1.05);
+}
+
+.special-card img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.special-card h3{
+    margin: 20px 0 10px;
+}
+
+.special-card p{
+    color: #cccccc;
+    padding: 0 20px;
+}
+
+.special-card span{
+    display: block;
+    margin-top: 15px;
+    color: #E50914;
+    font-size: 25px;
+    font-weight: bold;
+}
+/* FOOTER */
+
+.footer{
+    background-color: black;
+    padding: 60px 50px 30px;
+    color: #999;
+}
+
+.footer-container{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-box{
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-box h3{
+    color: #E50914;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.footer-box p{
+    line-height: 1.8;
+}
+
+.footer-box a{
+    display: block;
+    color: #999;
+    text-decoration: none;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+.footer-box a:hover{
+    color: white;
+}
+
+.social-icons a{
+    display: inline-block;
+    font-size: 28px;
+    margin-right: 15px;
+}
+
+.copyright{
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .menu{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu a{
+        margin: 8px;
+    }
+
+    .hero{
+        padding: 30px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .hero h1{
+        font-size: 45px;
+    }
+
+    .hero p{
+        font-size: 18px;
+    }
+
+    .hero-buttons{
+        flex-direction: column;
+    }
+
+    .features{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .special-container{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-container{
+        flex-direction: column;
+        text-align: center;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <div class="logo">
+            🍔 FOODFLIX
+        </div>
+
+        <div class="menu">
+            <a href="welcome.html">HOME</a>
+            <a href="menu.html">MENU</a>
+            <a href="about.html">ABOUT</a>
+            <a href="review.html">REVIEWS</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+
+        <div class="search-box">
+            <input type="search"
+                   placeholder="Search Food..."
+                   list="foods">
+
+            <datalist id="foods">
+                <option value="Pizza">
+                <option value="Burger">
+                <option value="Pasta">
+                <option value="Chicken Puff">
+                <option value="Popcorn">
+            </datalist>
+
+            <button>🔍</button>
+        </div>
+
+        <button class="order-btn">
+            ORDER NOW
+        </button>
+
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <h1>
+            Unlimited Taste.<br>
+            Unlimited Happiness.
+        </h1>
+
+        <p>
+            Discover mouth-watering dishes, fresh ingredients,
+            and unforgettable flavours delivered right to your door.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="start-btn">
+                🍔 Start Ordering
+            </button>
+
+            <button class="explore-btn">
+                🍕 Explore Menu
+            </button>
+
+        </div>
+
+    </section>
+        <!-- WHY CHOOSE FOODFLIX -->
+    <section class="why-foodflix">
+
+        <h2>Why Choose FoodFlix?</h2>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>
+                    Get your favourite meals delivered hot and fresh
+                    within minutes.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🍴</div>
+                <h3>Fresh Ingredients</h3>
+                <p>
+                    We prepare every dish using premium quality
+                    ingredients.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">💳</div>
+                <h3>Secure Payments</h3>
+                <p>
+                    Safe and hassle-free payment options for every order.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">⭐</div>
+                <h3>Top Rated</h3>
+                <p>
+                    Loved by thousands of customers for taste and service.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURED SPECIALS -->
+    <section class="specials">
+
+        <h2>🔥 Featured Specials</h2>
+
+        <div class="special-container">
+
+            <div class="special-card">
+                <img src="pizza.jfif" alt="Pizza">
+                <h3>Cheese Pizza</h3>
+                <p>Loaded with extra cheese and fresh toppings.</p>
+                <span>₹299</span>
+            </div>
+
+            <div class="special-card">
+                <img src="burger.jfif" alt="Burger">
+                <h3>Classic Burger</h3>
+                <p>Juicy patty with cheese and crispy veggies.</p>
+                <span>₹199</span>
+            </div>
+
+            <div class="special-card">
+                <img src="pasta.jfif" alt="Pasta">
+                <h3>Creamy Pasta</h3>
+                <p>Italian pasta tossed in rich creamy sauce.</p>
+                <span>₹249</span>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+
+            <h3>🍔 FOODFLIX</h3>
+
+            <p>
+                Bringing delicious meals to your doorstep with
+                premium quality, unforgettable taste, and fast delivery.
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <a href="welcome.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a href="review.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Contact Us</h3>
+
+            <p>📍 Hyderabad, India</p>
+            <p>📞 +91 9876543210</p>
+            <p>✉️ foodflix@gmail.com</p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+
+                <a href="#">📘</a>
+                <a href="#">📷</a>
+                <a href="#">🐦</a>
+                <a href="#">▶️</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <p>
+            &copy; 2026 FOODFLIX. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

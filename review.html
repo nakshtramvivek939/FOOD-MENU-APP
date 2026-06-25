@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodFlix - Reviews</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background-color:#141414;
+    color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    color:#E50914;
+    font-size:35px;
+    font-weight:bold;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:#E50914;
+    border-bottom:2px solid #E50914;
+    padding-bottom:5px;
+}
+
+/* SEARCH BAR */
+
+.search-box{
+    display:flex;
+    align-items:center;
+}
+
+.search-box input{
+    padding:10px;
+    width:180px;
+    border:none;
+    outline:none;
+    border-radius:20px 0 0 20px;
+}
+
+.search-box button{
+    padding:10px 15px;
+    border:none;
+    background:#E50914;
+    color:white;
+    border-radius:0 20px 20px 0;
+    cursor:pointer;
+}
+
+.search-box button:hover{
+    background:#bb0b0b;
+}
+
+/* ORDER BUTTON */
+
+.order-btn{
+    background:#E50914;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.order-btn:hover{
+    background:#bb0b0b;
+    transform:scale(1.05);
+}
+
+/* HERO SECTION */
+
+.review-hero{
+    height:60vh;
+    background-image:
+    linear-gradient(rgba(0,0,0,0.7),
+    rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1552566626-52f8b828add9");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.review-hero h1{
+    font-size:65px;
+    color:#E50914;
+}
+
+.review-hero p{
+    font-size:22px;
+    margin-top:20px;
+    max-width:700px;
+    line-height:1.6;
+}
+
+/* CUSTOMER REVIEWS */
+
+.review-section{
+    padding:80px 50px;
+    text-align:center;
+}
+
+.review-section h2{
+    color:#E50914;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+.review-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.review-card{
+    width:320px;
+    background:#222;
+    border-radius:20px;
+    padding:30px;
+    transition:0.5s;
+}
+
+.review-card:hover{
+    transform:translateY(-10px);
+}
+
+.review-card img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+}
+
+.review-card h3{
+    margin-bottom:10px;
+}
+
+.stars{
+    color:gold;
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.review-card p{
+    color:#cccccc;
+    line-height:1.7;
+}
+/* REVIEW FORM */
+
+.review-form-section{
+    padding:80px 50px;
+    text-align:center;
+}
+
+.review-form-section h2{
+    color:#E50914;
+    font-size:45px;
+    margin-bottom:40px;
+}
+
+.review-form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.review-form input,
+.review-form select,
+.review-form textarea{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+}
+
+.review-form textarea{
+    resize:none;
+}
+
+.review-form button{
+    background:#E50914;
+    color:white;
+    border:none;
+    padding:15px;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.review-form button:hover{
+    background:#bb0b0b;
+}
+/* FOOTER */
+
+.footer{
+    background:black;
+    padding:60px 50px 30px;
+    color:#999;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.footer-box{
+    flex:1;
+    min-width:220px;
+}
+
+.footer-box h3{
+    color:#E50914;
+    margin-bottom:20px;
+}
+
+.footer-box p{
+    line-height:1.8;
+}
+
+.footer-box a{
+    display:block;
+    color:#999;
+    text-decoration:none;
+    margin:10px 0;
+}
+
+.footer-box a:hover{
+    color:white;
+}
+
+.social-icons a{
+    display:inline-block;
+    font-size:28px;
+    margin-right:15px;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:40px;
+    border-top:1px solid #333;
+    padding-top:20px;
+}
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+    }
+
+    .menu{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .menu a{
+        margin:8px;
+    }
+
+    .review-hero h1{
+        font-size:45px;
+    }
+
+    .review-hero p{
+        font-size:18px;
+        padding:0 20px;
+    }
+
+    .review-form-section{
+        padding:60px 20px;
+    }
+
+    .footer-container{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🍔 FOODFLIX
+    </div>
+
+    <div class="menu">
+        <a href="welcome.html">HOME</a>
+        <a href="menu.html">MENU</a>
+        <a href="about.html">ABOUT</a>
+        <a href="review.html">REVIEWS</a>
+        <a href="contact.html">CONTACT</a>
+    </div>
+
+    <div class="search-box">
+
+        <input type="search"
+               placeholder="Search Food..."
+               list="foods">
+
+        <datalist id="foods">
+            <option value="Pizza">
+            <option value="Burger">
+            <option value="Pasta">
+            <option value="Chicken Puff">
+            <option value="Popcorn">
+        </datalist>
+
+        <button>🔍</button>
+
+    </div>
+
+    <button class="order-btn">
+        ORDER NOW
+    </button>
+
+</div>
+
+<!-- HERO SECTION -->
+
+<section class="review-hero">
+
+    <h1>Customer Reviews</h1>
+
+    <p>
+        Discover what our happy customers say about
+        FoodFlix and their favourite meals.
+    </p>
+
+</section>
+
+<!-- REVIEW SECTION -->
+
+<section class="review-section">
+
+    <h2>⭐ What Our Customers Say</h2>
+
+    <div class="review-container">
+        <!-- REVIEW 1 -->
+
+<div class="review-card">
+
+    <img src="https://randomuser.me/api/portraits/men/32.jpg"
+         alt="Customer">
+
+    <h3>Rahul Sharma</h3>
+
+    <div class="stars">
+        ⭐⭐⭐⭐⭐
+    </div>
+
+    <p>
+        "The pizza was absolutely amazing!
+        Fresh ingredients, quick delivery,
+        and excellent taste. FoodFlix never disappoints."
+    </p>
+
+</div>
+
+
+<!-- REVIEW 2 -->
+
+<div class="review-card">
+
+    <img src="https://randomuser.me/api/portraits/women/44.jpg"
+         alt="Customer">
+
+    <h3>Priya Reddy</h3>
+
+    <div class="stars">
+        ⭐⭐⭐⭐⭐
+    </div>
+
+    <p>
+        "I loved the chicken puff and burger.
+        The packaging was neat and the food arrived hot."
+    </p>
+
+</div>
+
+
+<!-- REVIEW 3 -->
+
+<div class="review-card">
+
+    <img src="https://randomuser.me/api/portraits/men/75.jpg"
+         alt="Customer">
+
+    <h3>Arjun Kumar</h3>
+
+    <div class="stars">
+        ⭐⭐⭐⭐☆
+    </div>
+
+    <p>
+        "The pasta was creamy and delicious.
+        Great service and a very user-friendly website."
+    </p>
+
+</div>
+
+
+<!-- REVIEW 4 -->
+
+<div class="review-card">
+
+    <img src="https://randomuser.me/api/portraits/women/68.jpg"
+         alt="Customer">
+
+    <h3>Sneha Patel</h3>
+
+    <div class="stars">
+        ⭐⭐⭐⭐⭐
+    </div>
+
+    <p>
+        "FoodFlix has become my favourite food app.
+        Fast delivery and excellent quality every time."
+    </p>
+
+</div>
+
+
+<!-- REVIEW 5 -->
+
+<div class="review-card">
+
+    <img src="https://randomuser.me/api/portraits/men/41.jpg"
+         alt="Customer">
+
+    <h3>Vikram Singh</h3>
+
+    <div class="stars">
+        ⭐⭐⭐⭐☆
+    </div>
+
+    <p>
+        "The popcorn was fresh and tasty.
+        The Netflix-style design of FoodFlix looks awesome!"
+    </p>
+
+</div>
+
+
+<!-- REVIEW 6 -->
+
+<div class="review-card">
+
+    <img src="https://randomuser.me/api/portraits/women/25.jpg"
+         alt="Customer">
+
+    <h3>Ananya Gupta</h3>
+
+    <div class="stars">
+        ⭐⭐⭐⭐⭐
+    </div>
+
+    <p>
+        "Highly recommended! The food quality,
+        customer service, and overall experience were outstanding."
+    </p>
+
+</div>
+
+</div>
+
+</section>
+<!-- WRITE A REVIEW -->
+
+<section class="review-form-section">
+
+    <h2>📝 Share Your Experience</h2>
+
+    <form class="review-form">
+
+        <input type="text"
+               placeholder="Enter Your Name"
+               required>
+
+        <input type="email"
+               placeholder="Enter Your Email"
+               required>
+
+        <select required>
+
+            <option value="">Select Rating</option>
+            <option>⭐⭐⭐⭐⭐ Excellent</option>
+            <option>⭐⭐⭐⭐ Very Good</option>
+            <option>⭐⭐⭐ Good</option>
+            <option>⭐⭐ Average</option>
+            <option>⭐ Poor</option>
+
+        </select>
+
+        <textarea rows="5"
+                  placeholder="Write Your Review..."
+                  required>
+        </textarea>
+
+        <button type="submit">
+            Submit Review
+        </button>
+
+    </form>
+
+</section>
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+
+            <h3>🍔 FOODFLIX</h3>
+
+            <p>
+                Bringing happiness through delicious food,
+                quality service and unforgettable experiences.
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <a href="welcome.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a href="review.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Contact Us</h3>
+
+            <p>📍 Hyderabad, India</p>
+            <p>📞 +91 9876543210</p>
+            <p>✉️ foodflix@gmail.com</p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+
+                <a href="#">📘</a>
+                <a href="#">📷</a>
+                <a href="#">🐦</a>
+                <a href="#">▶️</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <p>
+            &copy; 2026 FOODFLIX. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+</body>
+</html>

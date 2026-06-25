@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodFlix - Menu</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background-color:#141414;
+    color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    color:#E50914;
+    font-size:35px;
+    font-weight:bold;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:#E50914;
+    border-bottom:2px solid #E50914;
+    padding-bottom:5px;
+}
+
+/* SEARCH */
+
+.search-box{
+    display:flex;
+    align-items:center;
+}
+
+.search-box input{
+    padding:10px;
+    width:180px;
+    border:none;
+    outline:none;
+    border-radius:20px 0 0 20px;
+}
+
+.search-box button{
+    padding:10px 15px;
+    border:none;
+    background:#E50914;
+    color:white;
+    border-radius:0 20px 20px 0;
+    cursor:pointer;
+}
+
+.search-box button:hover{
+    background:#bb0b0b;
+}
+
+/* ORDER BUTTON */
+
+.order-btn{
+    background:#E50914;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.order-btn:hover{
+    background:#bb0b0b;
+    transform:scale(1.05);
+}
+
+/* HERO */
+
+.menu-hero{
+    height:50vh;
+    background-image:
+    linear-gradient(rgba(0,0,0,0.7),
+    rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.menu-hero h1{
+    font-size:60px;
+    color:#E50914;
+}
+
+.menu-hero p{
+    font-size:22px;
+    margin-top:15px;
+}
+
+/* FOOD SECTION */
+
+.food-section{
+    padding:80px 50px;
+}
+
+.food-section h2{
+    text-align:center;
+    color:#E50914;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+/* FOOD CARD CONTAINER */
+
+.food-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.food-card{
+    width:300px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+.food-card:hover{
+    transform:translateY(-10px);
+}
+
+.food-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.food-info{
+    padding:20px;
+    text-align:center;
+}
+
+.food-info h3{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.food-info .rating{
+    color:gold;
+    margin-bottom:15px;
+}
+
+.food-info p{
+    color:#cccccc;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.food-info .price{
+    display:block;
+    color:#E50914;
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.food-info button{
+    background:#E50914;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.food-info button:hover{
+    background:#bb0b0b;
+}
+/* FOOTER */
+
+.footer{
+    background-color: black;
+    padding: 60px 50px 30px;
+    color: #999;
+}
+
+.footer-container{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-box{
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-box h3{
+    color: #E50914;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.footer-box p{
+    line-height: 1.8;
+}
+
+.footer-box a{
+    display: block;
+    color: #999;
+    text-decoration: none;
+    margin: 10px 0;
+    transition: 0.3s;
+}
+
+.footer-box a:hover{
+    color: white;
+}
+
+.social-icons a{
+    display: inline-block;
+    font-size: 28px;
+    margin-right: 15px;
+}
+
+/* COPYRIGHT */
+
+.copyright{
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .menu{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu a{
+        margin: 8px;
+    }
+
+    .menu-hero h1{
+        font-size: 40px;
+    }
+
+    .menu-hero p{
+        font-size: 18px;
+    }
+
+    .food-card{
+        width: 90%;
+    }
+
+    .footer-container{
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🍔 FOODFLIX
+    </div>
+
+    <div class="menu">
+        <a href="welcome.html">HOME</a>
+        <a href="menu.html">MENU</a>
+        <a href="about.html">ABOUT</a>
+        <a href="review.html">REVIEWS</a>
+        <a href="contact.html">CONTACT</a>
+    </div>
+
+    <div class="search-box">
+
+        <input type="search"
+               placeholder="Search Food..."
+               list="foods">
+
+        <datalist id="foods">
+            <option value="Pizza">
+            <option value="Burger">
+            <option value="Pasta">
+            <option value="Chicken Puff">
+            <option value="Popcorn">
+        </datalist>
+
+        <button>🔍</button>
+
+    </div>
+
+    <button class="order-btn">
+        ORDER NOW
+    </button>
+
+</div>
+
+<!-- HERO SECTION -->
+
+<section class="menu-hero">
+
+    <h1>Explore Our Menu</h1>
+
+    <p>
+        Delicious dishes crafted with love and served fresh.
+    </p>
+
+</section>
+
+<!-- FOOD SECTION -->
+
+<section class="food-section">
+
+    <h2>🍽 Our Special Menu</h2>
+
+    <div class="food-container">
+            <!-- PIZZA -->
+
+    <div class="food-card">
+
+        <img src="pizza.jfif" alt="Pizza">
+
+        <div class="food-info">
+
+            <h3>🍕 Pizza</h3>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                Crispy crust topped with extra cheese,
+                fresh vegetables and rich Italian flavours.
+            </p>
+
+            <span class="price">
+                ₹299
+            </span>
+
+            <button>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- BURGER -->
+
+    <div class="food-card">
+
+        <img src="burger.jfif" alt="Burger">
+
+        <div class="food-info">
+
+            <h3>🍔 Burger</h3>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                Juicy grilled patty layered with cheese,
+                lettuce and delicious sauces.
+            </p>
+
+            <span class="price">
+                ₹199
+            </span>
+
+            <button>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PASTA -->
+
+    <div class="food-card">
+
+        <img src="pasta.jfif" alt="Pasta">
+
+        <div class="food-info">
+
+            <h3>🍝 Pasta</h3>
+
+            <div class="rating">
+                ⭐⭐⭐⭐☆
+            </div>
+
+            <p>
+                Creamy Italian pasta tossed with herbs
+                and loaded with rich flavours.
+            </p>
+
+            <span class="price">
+                ₹249
+            </span>
+
+            <button>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHICKEN PUFF -->
+
+    <div class="food-card">
+
+        <img src="puff.jfif" alt="Chicken Puff">
+
+        <div class="food-info">
+
+            <h3>🥟 Chicken Puff</h3>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
+            </div>
+
+            <p>
+                Crispy puff pastry stuffed with spicy
+                and flavourful chicken filling.
+            </p>
+
+            <span class="price">
+                ₹89
+            </span>
+
+            <button>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- POPCORN -->
+
+    <div class="food-card">
+
+        <img src="popcorn.jfif" alt="Popcorn">
+
+        <div class="food-info">
+
+            <h3>🍿 Popcorn</h3>
+
+            <div class="rating">
+                ⭐⭐⭐⭐☆
+            </div>
+
+            <p>
+                Fresh buttery popcorn perfect for
+                movie nights and snack cravings.
+            </p>
+
+            <span class="price">
+                ₹99
+            </span>
+
+            <button>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+
+            <h3>🍔 FOODFLIX</h3>
+
+            <p>
+                Serving happiness through delicious meals,
+                premium quality ingredients and unforgettable taste.
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <a href="welcome.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a href="review.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Contact Us</h3>
+
+            <p>📍 Hyderabad, India</p>
+            <p>📞 +91 9876543210</p>
+            <p>✉️ foodflix@gmail.com</p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+
+                <a href="#">📘</a>
+                <a href="#">📷</a>
+                <a href="#">🐦</a>
+                <a href="#">▶️</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <p>
+            &copy; 2026 FOODFLIX. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
